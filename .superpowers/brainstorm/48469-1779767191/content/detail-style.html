@@ -1,0 +1,144 @@
+<h2>연락처 클릭 시 상세/수정 화면을 어떻게 열까요?</h2>
+<p class="subtitle">C안(사이드 필터 + 테이블) 선택 기준으로 — 행을 더블클릭하거나 버튼을 누르면?</p>
+
+<style>
+  .mock-wrap { font-family: monospace; font-size: 11px; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #fafafa; }
+  .mock-titlebar { background: #e0e0e0; padding: 4px 8px; font-size: 10px; color: #555; border-bottom: 1px solid #ccc; }
+  .mock-body { display: flex; height: 200px; }
+  .mock-left { background: #d5e8f7; width: 90px; min-width: 90px; padding: 6px; border-right: 1px solid #ccc; font-size: 10px; }
+  .mock-nav-item { padding: 3px 5px; border-radius: 3px; margin: 2px 0; }
+  .mock-nav-item.active { background: #3b82f6; color: white; }
+  .mock-main { flex: 1; padding: 6px; font-size: 10px; position: relative; }
+  .mock-table-row { display: grid; grid-template-columns: 1fr 1fr 60px 50px; padding: 2px 4px; border-bottom: 1px solid #eee; align-items: center; }
+  .mock-table-row.header { background: #f0f0f0; font-weight: bold; }
+  .mock-table-row.selected { background: #dbeafe; }
+  .mock-btn { font-size: 9px; background: #3b82f6; color: white; border-radius: 2px; padding: 1px 4px; display: inline-block; }
+  .mock-btn.red { background: #ef4444; }
+  .modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; border-radius: 0 0 6px 0; }
+  .modal-box { background: white; border-radius: 6px; padding: 10px; width: 140px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); font-size: 10px; }
+  .modal-title { font-weight: bold; font-size: 11px; margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+  .modal-row { display: flex; justify-content: space-between; margin: 3px 0; }
+  .modal-label { color: #888; }
+  .side-panel { position: absolute; right: 0; top: 0; bottom: 0; width: 140px; background: white; border-left: 1px solid #ccc; padding: 8px; font-size: 10px; }
+  .field-row { margin: 4px 0; }
+  .field-label { color: #888; font-size: 9px; }
+  .field-val { border-bottom: 1px solid #ddd; padding: 1px 0; }
+  .mock-search { border: 1px solid #bbb; border-radius: 3px; padding: 1px 5px; background: #fff; margin: 3px 0; font-size: 10px; width: 100%; box-sizing: border-box; }
+</style>
+
+<div class="cards">
+
+  <!-- Option A: 팝업 다이얼로그 -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mock-wrap">
+        <div class="mock-titlebar">📒 주소록 관리</div>
+        <div class="mock-body">
+          <div class="mock-left">
+            <div class="mock-nav-item active">전체</div>
+            <div class="mock-nav-item">친구</div>
+            <div class="mock-nav-item">가족</div>
+            <div class="mock-nav-item">★ 즐겨</div>
+          </div>
+          <div class="mock-main">
+            <input class="mock-search" placeholder="🔍 검색...">
+            <div class="mock-table-row header"><span>이름</span><span>전화번호</span><span>그룹</span><span></span></div>
+            <div class="mock-table-row selected"><span>★ 홍길동</span><span>010-1234-...</span><span>친구</span><span><span class="mock-btn">보기</span></span></div>
+            <div class="mock-table-row"><span>김철수</span><span>010-9999-...</span><span>가족</span><span><span class="mock-btn">보기</span></span></div>
+            <div class="modal-overlay">
+              <div class="modal-box">
+                <div class="modal-title">홍길동 상세</div>
+                <div class="modal-row"><span class="modal-label">전화</span><span>010-1234-5678</span></div>
+                <div class="modal-row"><span class="modal-label">그룹</span><span>친구</span></div>
+                <div class="modal-row"><span class="modal-label">메모</span><span>고등친구</span></div>
+                <div style="display:flex;gap:4px;margin-top:6px;">
+                  <span class="mock-btn">수정</span>
+                  <span class="mock-btn red">삭제</span>
+                  <span class="mock-btn" style="background:#888;margin-left:auto">닫기</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 팝업 다이얼로그</h3>
+      <p>행 클릭 시 모달 창으로 상세/수정. 구현이 쉽고 직관적. 창이 뜰 때 배경이 어두워짐.</p>
+    </div>
+  </div>
+
+  <!-- Option B: 우측 슬라이드 패널 -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mock-wrap">
+        <div class="mock-titlebar">📒 주소록 관리</div>
+        <div class="mock-body">
+          <div class="mock-left">
+            <div class="mock-nav-item active">전체</div>
+            <div class="mock-nav-item">친구</div>
+            <div class="mock-nav-item">가족</div>
+            <div class="mock-nav-item">★ 즐겨</div>
+          </div>
+          <div class="mock-main">
+            <input class="mock-search" placeholder="🔍 검색...">
+            <div class="mock-table-row header"><span>이름</span><span>전화번호</span><span>그룹</span></div>
+            <div class="mock-table-row selected"><span>★ 홍길동</span><span>010-1234-...</span><span>친구</span></div>
+            <div class="mock-table-row"><span>김철수</span><span>010-9999-...</span><span>가족</span></div>
+            <div class="mock-table-row"><span>Alice</span><span>010-5555-...</span><span>-</span></div>
+            <div class="side-panel">
+              <div style="font-weight:bold;font-size:11px;margin-bottom:6px;border-bottom:1px solid #eee;padding-bottom:3px">★ 홍길동</div>
+              <div class="field-row"><div class="field-label">전화번호</div><div class="field-val">010-1234-5678</div></div>
+              <div class="field-row"><div class="field-label">그룹</div><div class="field-val">친구</div></div>
+              <div class="field-row"><div class="field-label">메모</div><div class="field-val">고등친구</div></div>
+              <div style="display:flex;gap:3px;margin-top:8px;">
+                <span class="mock-btn">수정</span>
+                <span class="mock-btn red">삭제</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 우측 상세 패널</h3>
+      <p>선택한 행의 상세 정보가 오른쪽 패널에 항상 표시. 다른 연락처 클릭 시 패널 내용만 바뀜. 화면을 넓게 써야 함.</p>
+    </div>
+  </div>
+
+  <!-- Option C: 인라인 확장 -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mock-wrap">
+        <div class="mock-titlebar">📒 주소록 관리</div>
+        <div class="mock-body">
+          <div class="mock-left">
+            <div class="mock-nav-item active">전체</div>
+            <div class="mock-nav-item">친구</div>
+            <div class="mock-nav-item">가족</div>
+            <div class="mock-nav-item">★ 즐겨</div>
+          </div>
+          <div class="mock-main">
+            <input class="mock-search" placeholder="🔍 검색...">
+            <div class="mock-table-row header"><span>이름</span><span>전화번호</span><span>그룹</span></div>
+            <div class="mock-table-row selected" style="font-weight:bold"><span>▼ 홍길동</span><span>010-1234-...</span><span>친구</span></div>
+            <!-- 인라인 확장 영역 -->
+            <div style="background:#f0f7ff;border-left:3px solid #3b82f6;padding:5px 8px;margin:0;font-size:10px;display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;">
+              <div><span style="color:#888">전화:</span> 010-1234-5678</div>
+              <div><span style="color:#888">그룹:</span> 친구</div>
+              <div style="grid-column:span 2"><span style="color:#888">메모:</span> 고등친구</div>
+              <div style="grid-column:span 2;display:flex;gap:3px;margin-top:2px;"><span class="mock-btn">수정</span><span class="mock-btn red">삭제</span><span class="mock-btn" style="background:#f59e0b">★ 즐겨</span></div>
+            </div>
+            <div class="mock-table-row"><span>▶ 김철수</span><span>010-9999-...</span><span>가족</span></div>
+            <div class="mock-table-row"><span>▶ Alice</span><span>010-5555-...</span><span>-</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 인라인 확장</h3>
+      <p>행 클릭 시 그 자리에서 아래로 펼쳐지며 상세 정보 표시. 창 전환 없이 자연스러운 흐름. 아코디언 스타일.</p>
+    </div>
+  </div>
+
+</div>

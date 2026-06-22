@@ -1,0 +1,139 @@
+<h2>전체 레이아웃 구조를 골라주세요</h2>
+<p class="subtitle">주소록 GUI의 큰 그림 — 어떤 방식이 가장 편할까요?</p>
+
+<style>
+  .mock-wrap { font-family: monospace; font-size: 11px; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #fafafa; }
+  .mock-titlebar { background: #e0e0e0; padding: 4px 8px; font-size: 10px; color: #555; border-bottom: 1px solid #ccc; }
+  .mock-body { display: flex; height: 180px; }
+  .mock-left { background: #d5e8f7; width: 110px; min-width: 110px; padding: 6px; border-right: 1px solid #ccc; font-size: 10px; }
+  .mock-main { flex: 1; padding: 6px; font-size: 10px; }
+  .mock-tab-bar { background: #e8e8e8; display: flex; gap: 2px; padding: 4px 6px 0; border-bottom: 1px solid #ccc; font-size: 10px; }
+  .mock-tab { background: #ccc; padding: 3px 8px; border-radius: 4px 4px 0 0; }
+  .mock-tab.active { background: #fff; border: 1px solid #ccc; border-bottom: none; }
+  .mock-tab-body { padding: 8px; font-size: 10px; flex: 1; }
+  .mock-toolbar { background: #f0f0f0; padding: 4px 8px; border-bottom: 1px solid #ddd; font-size: 10px; display: flex; gap: 8px; }
+  .mock-list-row { border-bottom: 1px solid #eee; padding: 3px 0; }
+  .mock-search { border: 1px solid #bbb; border-radius: 3px; padding: 2px 6px; background: #fff; margin: 4px 0; font-size: 10px; }
+  .mock-nav-item { padding: 4px 6px; border-radius: 4px; margin: 2px 0; cursor: pointer; }
+  .mock-nav-item.active { background: #3b82f6; color: white; }
+  .mock-detail { background: #fff; border: 1px solid #ddd; border-radius: 4px; padding: 6px; margin-top: 4px; }
+</style>
+
+<div class="cards">
+
+  <!-- Option A: 사이드바 + 목록 + 상세 (3분할) -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mock-wrap">
+        <div class="mock-titlebar">📒 주소록 관리</div>
+        <div class="mock-body">
+          <div class="mock-left">
+            <div style="font-weight:bold; margin-bottom:4px">메뉴</div>
+            <div class="mock-nav-item active">👤 연락처</div>
+            <div class="mock-nav-item">👥 그룹</div>
+            <div class="mock-nav-item">★ 즐겨찾기</div>
+            <div class="mock-nav-item">🔍 검색</div>
+          </div>
+          <div style="width:130px; border-right:1px solid #ddd; padding:6px; font-size:10px;">
+            <div class="mock-search">🔍 검색...</div>
+            <div class="mock-list-row" style="background:#e8f0fe">홍길동 010-1234-...</div>
+            <div class="mock-list-row">김철수 010-9999-...</div>
+            <div class="mock-list-row">Alice  010-5555-...</div>
+            <div class="mock-list-row">박민준 010-3333-...</div>
+          </div>
+          <div class="mock-main">
+            <div style="font-weight:bold; font-size:11px">홍길동</div>
+            <div class="mock-detail">
+              <div>📞 010-1234-5678</div>
+              <div>👥 친구</div>
+              <div>📝 메모 내용...</div>
+              <div style="margin-top:6px; display:flex; gap:4px;">
+                <span style="background:#3b82f6;color:#fff;padding:2px 5px;border-radius:3px">수정</span>
+                <span style="background:#ef4444;color:#fff;padding:2px 5px;border-radius:3px">삭제</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 3분할 패널</h3>
+      <p>왼쪽 메뉴 → 중간 목록 → 오른쪽 상세 정보. macOS 연락처 앱과 비슷한 구조. 상세 정보를 목록 옆에서 바로 볼 수 있음.</p>
+    </div>
+  </div>
+
+  <!-- Option B: 탭 인터페이스 -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mock-wrap">
+        <div class="mock-titlebar">📒 주소록 관리</div>
+        <div class="mock-tab-bar">
+          <div class="mock-tab active">👤 연락처</div>
+          <div class="mock-tab">👥 그룹</div>
+          <div class="mock-tab">★ 즐겨찾기</div>
+          <div class="mock-tab">🔍 검색</div>
+        </div>
+        <div style="padding:8px; font-size:10px;">
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <input class="mock-search" placeholder="🔍 이름/전화번호 검색..." style="flex:1">
+            <span style="background:#3b82f6;color:#fff;padding:2px 8px;border-radius:3px;font-size:10px">+ 추가</span>
+          </div>
+          <div class="mock-toolbar" style="margin-bottom:4px;">
+            <span>전체 (4명)</span><span style="margin-left:auto">그룹▼</span>
+          </div>
+          <div class="mock-list-row">★ 홍길동    010-1234-5678    친구</div>
+          <div class="mock-list-row">  김철수    010-9999-0000    가족</div>
+          <div class="mock-list-row">  Alice    010-5555-1234    -</div>
+          <div class="mock-list-row">  박민준    010-3333-2222    친구</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 탭 인터페이스</h3>
+      <p>상단 탭으로 연락처/그룹/즐겨찾기/검색 전환. 목록 클릭 시 팝업 또는 인라인으로 상세 정보 표시. 간결하고 익숙한 구조.</p>
+    </div>
+  </div>
+
+  <!-- Option C: 사이드바 + 테이블 (단순 2분할) -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="mock-wrap">
+        <div class="mock-titlebar">📒 주소록 관리</div>
+        <div class="mock-body">
+          <div class="mock-left">
+            <div style="font-weight:bold; margin-bottom:6px">필터</div>
+            <div style="margin-bottom:4px; font-weight:bold; color:#555">그룹</div>
+            <div class="mock-nav-item active">전체</div>
+            <div class="mock-nav-item">친구</div>
+            <div class="mock-nav-item">가족</div>
+            <div style="margin-top:6px; font-weight:bold; color:#555">기타</div>
+            <div class="mock-nav-item">★ 즐겨찾기</div>
+          </div>
+          <div class="mock-main" style="display:flex;flex-direction:column;">
+            <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;">
+              <input class="mock-search" placeholder="🔍 검색..." style="flex:1">
+              <span style="background:#22c55e;color:#fff;padding:2px 8px;border-radius:3px">+ 추가</span>
+            </div>
+            <div style="background:#f0f0f0;display:grid;grid-template-columns:1fr 1fr 80px;padding:2px 4px;border-radius:2px;font-weight:bold;">
+              <span>이름</span><span>전화번호</span><span>그룹</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 80px;padding:2px 4px;border-bottom:1px solid #eee">
+              <span>★ 홍길동</span><span>010-1234-5678</span><span>친구</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 80px;padding:2px 4px;border-bottom:1px solid #eee">
+              <span>김철수</span><span>010-9999-0000</span><span>가족</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 80px;padding:2px 4px;">
+              <span>Alice</span><span>010-5555-1234</span><span>-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 사이드 필터 + 테이블</h3>
+      <p>왼쪽에 그룹/즐겨찾기 필터, 오른쪽에 테이블 형태 목록. 클릭 시 다이얼로그로 상세/수정. 깔끔한 스프레드시트 느낌.</p>
+    </div>
+  </div>
+
+</div>

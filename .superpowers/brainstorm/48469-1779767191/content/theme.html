@@ -1,0 +1,141 @@
+<h2>색상 테마를 골라주세요</h2>
+<p class="subtitle">전체 창의 분위기 — 취향 것 선택해 주세요</p>
+
+<style>
+.preview { border-radius: 8px; overflow: hidden; border: 1px solid #ccc; font-family: 'Segoe UI', sans-serif; font-size: 11px; }
+.preview .bar { padding: 5px 10px; font-weight: bold; font-size: 12px; }
+.preview .body { display: flex; height: 150px; }
+.preview .sidebar { width: 85px; min-width: 85px; padding: 8px; border-right: 1px solid rgba(0,0,0,0.1); }
+.preview .side-item { padding: 4px 7px; border-radius: 4px; margin: 2px 0; font-size: 10px; cursor: pointer; }
+.preview .content { flex: 1; padding: 8px; }
+.preview .search-bar { border-radius: 4px; padding: 3px 7px; font-size: 10px; margin-bottom: 6px; width: 100%; box-sizing: border-box; border: 1px solid rgba(0,0,0,0.15); }
+.preview .tbl-header { display: grid; grid-template-columns: 1fr 1fr 60px; padding: 2px 4px; font-weight: bold; border-radius: 3px; font-size: 10px; }
+.preview .tbl-row { display: grid; grid-template-columns: 1fr 1fr 60px; padding: 2px 4px; border-bottom: 1px solid rgba(0,0,0,0.07); font-size: 10px; }
+.preview .tbl-row.sel { border-left: 3px solid; }
+.preview .expand { padding: 5px 8px; font-size: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; border-left: 3px solid; }
+.preview .btn { font-size: 9px; color: white; border-radius: 3px; padding: 2px 6px; display: inline-block; margin-top: 3px; }
+</style>
+
+<div class="cards">
+
+  <!-- A: 라이트 블루 (기본 깔끔) -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="preview" style="background:#f8faff">
+        <div class="bar" style="background:#2563eb; color:white">📒 주소록 관리</div>
+        <div class="body">
+          <div class="sidebar" style="background:#eff6ff">
+            <div style="font-size:9px;color:#93c5fd;font-weight:bold;margin-bottom:4px">그룹</div>
+            <div class="side-item" style="background:#2563eb;color:white">전체</div>
+            <div class="side-item" style="color:#1e40af">친구</div>
+            <div class="side-item" style="color:#1e40af">가족</div>
+            <div class="side-item" style="color:#1e40af">★ 즐겨</div>
+          </div>
+          <div class="content">
+            <input class="search-bar" placeholder="🔍 검색..." style="background:#fff">
+            <div class="tbl-header" style="background:#dbeafe; color:#1e40af">
+              <span>이름</span><span>전화번호</span><span>그룹</span>
+            </div>
+            <div class="tbl-row sel" style="border-left-color:#2563eb; background:#eff6ff">
+              <span>★ 홍길동</span><span>010-1234-5678</span><span>친구</span>
+            </div>
+            <div class="expand" style="background:#dbeafe; border-left-color:#2563eb">
+              <div><span style="color:#6b7280">전화:</span> 010-1234-5678</div>
+              <div><span style="color:#6b7280">그룹:</span> 친구</div>
+              <div style="grid-column:span 2">
+                <span class="btn" style="background:#2563eb">수정</span>
+                <span class="btn" style="background:#ef4444">삭제</span>
+              </div>
+            </div>
+            <div class="tbl-row"><span>김철수</span><span>010-9999-0000</span><span>가족</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. 클린 블루</h3>
+      <p>흰 배경에 파란 포인트. 깔끔하고 전문적인 느낌. 가장 무난한 선택.</p>
+    </div>
+  </div>
+
+  <!-- B: 다크 모드 -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="preview" style="background:#1e1e2e">
+        <div class="bar" style="background:#11111b; color:#cdd6f4">📒 주소록 관리</div>
+        <div class="body">
+          <div class="sidebar" style="background:#181825; border-right-color:#313244">
+            <div style="font-size:9px;color:#6c7086;font-weight:bold;margin-bottom:4px">그룹</div>
+            <div class="side-item" style="background:#89b4fa;color:#1e1e2e">전체</div>
+            <div class="side-item" style="color:#cdd6f4">친구</div>
+            <div class="side-item" style="color:#cdd6f4">가족</div>
+            <div class="side-item" style="color:#f9e2af">★ 즐겨</div>
+          </div>
+          <div class="content">
+            <input class="search-bar" placeholder="🔍 검색..." style="background:#313244; color:#cdd6f4; border-color:#45475a">
+            <div class="tbl-header" style="background:#313244; color:#89b4fa">
+              <span>이름</span><span>전화번호</span><span>그룹</span>
+            </div>
+            <div class="tbl-row sel" style="border-left-color:#89b4fa; background:#2a2a3d; color:#cdd6f4">
+              <span style="color:#f9e2af">★ 홍길동</span><span>010-1234-5678</span><span>친구</span>
+            </div>
+            <div class="expand" style="background:#181825; border-left-color:#89b4fa; color:#cdd6f4">
+              <div><span style="color:#6c7086">전화:</span> 010-1234-5678</div>
+              <div><span style="color:#6c7086">그룹:</span> 친구</div>
+              <div style="grid-column:span 2">
+                <span class="btn" style="background:#89b4fa;color:#1e1e2e">수정</span>
+                <span class="btn" style="background:#f38ba8">삭제</span>
+              </div>
+            </div>
+            <div class="tbl-row" style="color:#cdd6f4"><span>김철수</span><span>010-9999-0000</span><span>가족</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. 다크 모드</h3>
+      <p>어두운 배경에 파스텔 포인트. 눈에 부담이 적고 세련된 느낌. (Catppuccin 팔레트)</p>
+    </div>
+  </div>
+
+  <!-- C: 그린/민트 -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div class="preview" style="background:#f0fdf4">
+        <div class="bar" style="background:#16a34a; color:white">📒 주소록 관리</div>
+        <div class="body">
+          <div class="sidebar" style="background:#dcfce7">
+            <div style="font-size:9px;color:#4ade80;font-weight:bold;margin-bottom:4px">그룹</div>
+            <div class="side-item" style="background:#16a34a;color:white">전체</div>
+            <div class="side-item" style="color:#166534">친구</div>
+            <div class="side-item" style="color:#166534">가족</div>
+            <div class="side-item" style="color:#166534">★ 즐겨</div>
+          </div>
+          <div class="content">
+            <input class="search-bar" placeholder="🔍 검색..." style="background:#fff">
+            <div class="tbl-header" style="background:#bbf7d0; color:#166534">
+              <span>이름</span><span>전화번호</span><span>그룹</span>
+            </div>
+            <div class="tbl-row sel" style="border-left-color:#16a34a; background:#dcfce7">
+              <span>★ 홍길동</span><span>010-1234-5678</span><span>친구</span>
+            </div>
+            <div class="expand" style="background:#bbf7d0; border-left-color:#16a34a">
+              <div><span style="color:#6b7280">전화:</span> 010-1234-5678</div>
+              <div><span style="color:#6b7280">그룹:</span> 친구</div>
+              <div style="grid-column:span 2">
+                <span class="btn" style="background:#16a34a">수정</span>
+                <span class="btn" style="background:#dc2626">삭제</span>
+              </div>
+            </div>
+            <div class="tbl-row"><span>김철수</span><span>010-9999-0000</span><span>가족</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. 그린</h3>
+      <p>흰 배경에 초록 포인트. 친근하고 부드러운 느낌.</p>
+    </div>
+  </div>
+
+</div>
